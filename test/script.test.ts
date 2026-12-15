@@ -22,6 +22,12 @@ describe('writeScript', () => {
     expect(text).toMatch(/^Be careful\. NAFDAC number 04-0411 is registered to .*but this pack says Amoxicillin 500mg/);
   });
 
+  it('asks for a closer photo of an unclear number instead of calling it unlisted', () => {
+    const text = say(pack({ nrnClear: false }), []);
+    expect(text).toContain('could not read every character of the NAFDAC number');
+    expect(text).not.toContain('Greenbook');
+  });
+
   it('does not call an unlisted number fake', () => {
     const text = say(pack(), []);
     expect(text).toContain('That does not prove the product is fake');

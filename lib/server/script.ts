@@ -27,6 +27,11 @@ export function writeScript(reading: PackReading, verdict: Verdict): string {
         `I could not reach the NAFDAC Greenbook just now, so ${name} is not checked yet. Try again in a minute.`,
       );
       break;
+    case 'unclear_number':
+      lines.push(
+        `I could not read every character of the NAFDAC number on ${name} clearly, so I have not checked it. Take a closer photo of the number in good light, without glare.`,
+      );
+      break;
     case 'not_listed':
       lines.push(
         `I could not find NAFDAC number ${reading.nrn} in the NAFDAC Greenbook, which lists registered drugs. That does not prove the product is fake, because NAFDAC keeps a bigger register of all the products it approves. Check the number there with the button on your screen. If it is not there either, do not use it. Show it to your pharmacist and report it to NAFDAC.`,

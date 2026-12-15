@@ -24,11 +24,14 @@ export function judge(
   if (!reading.legible) return unchecked('unreadable');
   if (!nrn) return unchecked('no_number');
   if (records === null) return unchecked('lookup_failed');
-  if (records.length === 0) return unchecked('not_listed');
+  if (records.length === 0) return unchecked(reading.nrnClear ? 'not_listed' : 'unclear_number');
 
   const scored = records.map((record) => ({ record, differences: compare(reading, record) }));
   scored.sort((a, b) => a.differences.length - b.differences.length);
   const best = scored[0]!;
+
+  // A misread number can belong to some other medicine, so only a clear number can prove a mismatch.
+  if (best.differences.length > 0 && !reading.nrnClear) return unchecked('unclear_number');
 
   return {
     kind: best.differences.length === 0 ? 'match' : 'mismatch',

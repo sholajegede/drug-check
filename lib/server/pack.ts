@@ -10,6 +10,11 @@ const readingSchema = z.object({
     .string()
     .nullable()
     .describe('The NAFDAC registration number exactly as printed, such as "A4-0411". Null if absent.'),
+  nrnClear: z
+    .boolean()
+    .describe(
+      'True only when you can read every character of the NAFDAC number with certainty. False when any character is blurred, cut off, creased or hidden by glare, even if you can guess it.',
+    ),
   productName: z.string().nullable().describe('Brand or product name as printed.'),
   ingredients: z
     .array(

@@ -2,13 +2,7 @@
 
 Is your drug original? Take a photo of a drug pack and Drug Check answers. It reads the NAFDAC registration number off the pack, looks it up in the NAFDAC Greenbook, and checks that the medicine registered under that number is the one in your hand. Then it reads the result and the pack's own directions aloud in English, Pidgin, Yorùbá, Hausa or Igbo. If you have a question, tap the button and ask it in any of those languages.
 
-Try it on a phone: **[drug-check.sholajegede.com](https://drug-check.sholajegede.com/)**
-
 ![How Drug Check works](docs/architecture.png)
-
-![Drug Check on a phone: the camera, the result and the result read in Yorùbá](docs/screens.png)
-
-A real scan of a rehydration sachet. Its number, A7-101038, is not in the Greenbook, so the app shows how to check NAFDAC's full register and reads the result in Yorùbá.
 
 ## Why it exists
 
@@ -25,6 +19,7 @@ Every result is one of these:
 | **Registered and matches this pack** | The number is in the Greenbook, and the ingredient and strength agree with the pack. |
 | **This number belongs to a different medicine** | The number is in the Greenbook, but under a different ingredient or strength. |
 | **Not found in the NAFDAC Greenbook** | The number isn't listed. The Greenbook only lists registered drugs, so the app never calls this fake. It shows the number, opens NAFDAC's full register ([NAPAMS](https://registration.nafdac.gov.ng/)) so you can check it yourself, and gives NAFDAC's complaint lines in case it isn't there either. NAPAMS asks for a captcha on every search, so the app sends you there instead of checking for you. |
+| **The NAFDAC number is not clear** | Part of the number is blurred, cut off or hidden by glare, and it isn't listed or doesn't match the pack as read. A misread number can point to the wrong record, so the app asks for a closer photo instead of saying "not found" or "different medicine". |
 | **No number found / could not read / could not reach NAFDAC** | The app asks you to try again. |
 
 It also flags a pack past its expiry date and a registration that isn't active. If the pack has a scratch-off authentication panel, it tells you to text the code to the short code printed beside it.

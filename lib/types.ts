@@ -7,6 +7,8 @@ export interface Ingredient {
 export interface PackReading {
   legible: boolean;
   nrn: string | null;
+  /** False when any character of the number is blurred, cut off or hidden by glare. */
+  nrnClear: boolean;
   productName: string | null;
   ingredients: Ingredient[];
   manufacturer: string | null;
@@ -36,7 +38,14 @@ export interface GreenbookRecord {
   smpcUrl: string | null;
 }
 
-export type VerdictKind = 'match' | 'mismatch' | 'not_listed' | 'no_number' | 'unreadable' | 'lookup_failed';
+export type VerdictKind =
+  | 'match'
+  | 'mismatch'
+  | 'not_listed'
+  | 'unclear_number'
+  | 'no_number'
+  | 'unreadable'
+  | 'lookup_failed';
 
 export interface Verdict {
   kind: VerdictKind;

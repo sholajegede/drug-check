@@ -34,6 +34,7 @@ export const EMZOR: GreenbookRecord = {
 export function pack(overrides: Partial<PackReading> = {}): PackReading {
   return {
     legible: true,
+    nrnClear: true,
     nrn: 'NAFDAC Reg. No: 04-0411',
     productName: 'Emzor Paracetamol',
     ingredients: [{ name: 'Paracetamol BP', strength: '500mg' }],

@@ -56,6 +56,14 @@ describe('judge', () => {
     expect(judge(pack(), [], '04-0411', TODAY).kind).toBe('not_listed');
   });
 
+  it('asks for a closer photo instead of a verdict when the number is not clear', () => {
+    const blurred = pack({ nrnClear: false });
+    expect(judge(blurred, [], '04-0411', TODAY).kind).toBe('unclear_number');
+    const other = pack({ nrnClear: false, ingredients: [{ name: 'Amoxicillin', strength: '250 mg' }] });
+    expect(judge(other, [EMZOR], '04-0411', TODAY).kind).toBe('unclear_number');
+    expect(judge(blurred, [EMZOR], '04-0411', TODAY).kind).toBe('match');
+  });
+
   it('notes an inactive registration and an expired pack', () => {
     const verdict = judge(pack({ expiry: '2026-11' }), [{ ...EMZOR, status: 'Ongoing Renewal' }], '04-0411', TODAY);
     expect(verdict).toMatchObject({ kind: 'match', registrationActive: false, packExpired: true });

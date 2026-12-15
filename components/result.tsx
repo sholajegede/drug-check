@@ -20,6 +20,11 @@ const HEADLINES: Record<Verdict['kind'], { tone: 'ok' | 'warn' | 'retry'; title:
     title: 'Not found in the NAFDAC Greenbook',
     note: 'The Greenbook lists registered drugs only, so this does not prove it is fake. Check the number on NAFDAC’s full register below.',
   },
+  unclear_number: {
+    tone: 'retry',
+    title: 'The NAFDAC number is not clear',
+    note: 'Take a closer photo of the number in good light, without glare.',
+  },
   no_number: { tone: 'retry', title: 'No NAFDAC number found', note: 'Take a photo of the side that shows it.' },
   unreadable: { tone: 'retry', title: 'Could not read this pack', note: 'Try again in good light, closer to the label.' },
   lookup_failed: { tone: 'retry', title: 'Could not reach NAFDAC', note: 'The Greenbook did not answer. Try again in a minute.' },
