@@ -1,6 +1,6 @@
 # Drug Check
 
-Is this drug original? Take a photo of a drug pack and Drug Check answers. It reads the NAFDAC registration number off the pack, looks it up in the NAFDAC Greenbook, and checks that the medicine registered under that number is the one in your hand. Then it reads the result and the pack's own directions aloud in English, Pidgin, Yorùbá, Hausa or Igbo. If you have a question, tap the button and ask it in any of those languages.
+Is your drug original? Take a photo of a drug pack and Drug Check answers. It reads the NAFDAC registration number off the pack, looks it up in the NAFDAC Greenbook, and checks that the medicine registered under that number is the one in your hand. Then it reads the result and the pack's own directions aloud in English, Pidgin, Yorùbá, Hausa or Igbo. If you have a question, tap the button and ask it in any of those languages.
 
 ![How Drug Check works](docs/architecture.png)
 

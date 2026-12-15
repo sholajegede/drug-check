@@ -7,7 +7,7 @@ import '@fontsource/outfit/600.css';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Drug Check: is this drug original?',
+  title: 'Drug Check: is your drug original?',
   description:
     'Take a photo of a drug pack. Drug Check tells you if the NAFDAC number belongs to that drug and reads the pack to you in English, Pidgin, Yorùbá, Hausa or Igbo.',
 };

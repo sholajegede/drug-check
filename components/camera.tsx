@@ -94,7 +94,7 @@ export function Camera({ onCapture, error }: Props) {
   return (
     <section className="camera">
       <div className="ask-line">
-        <h2>Is this drug original?</h2>
+        <h2>Is your drug original?</h2>
         <p>Snap the pack and hear the answer in your language.</p>
       </div>
       <div className="viewfinder" ref={view} onPointerDown={focus}>
