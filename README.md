@@ -2,7 +2,13 @@
 
 Is your drug original? Take a photo of a drug pack and Drug Check answers. It reads the NAFDAC registration number off the pack, looks it up in the NAFDAC Greenbook, and checks that the medicine registered under that number is the one in your hand. Then it reads the result and the pack's own directions aloud in English, Pidgin, Yorùbá, Hausa or Igbo. If you have a question, tap the button and ask it in any of those languages.
 
+Try it on a phone: **[drug-check-bice.vercel.app](https://drug-check-bice.vercel.app/)**
+
 ![How Drug Check works](docs/architecture.png)
+
+![Drug Check on a phone: the camera, the result and the result read in Yorùbá](docs/screens.png)
+
+A real scan of a rehydration sachet. Its number, A7-101038, is not in the Greenbook, so the app shows how to check NAFDAC's full register and reads the result in Yorùbá.
 
 ## Why it exists
 
