@@ -18,12 +18,27 @@ export function speakable(text: string, mode: 'name' | 'sentence'): string {
   return fixed.replace(/(^\s*|[.!?]\s+)([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase());
 }
 
-/** Printed lines often have no full stop between them; each becomes its own sentence. */
+const BULLET = /^[-•·*–]\s*/;
+
+/**
+ * Packs print a list as separate lines with no full stops, and wrap long sentences across lines.
+ * A line ends a sentence when the next one starts a new item (a bullet or a capital letter);
+ * otherwise the two are joined, so "and (or) abnormal flora" stays with the line before it.
+ */
 export function sentences(text: string): string {
-  return text
+  const lines = text
     .split(/\n+/)
     .map((line) => line.replace(/\s+/g, ' ').trim())
-    .filter(Boolean)
-    .map((line) => (/[.!?:;]$/.test(line) ? line : `${line}.`))
-    .join(' ');
+    .filter(Boolean);
+  let out = '';
+  lines.forEach((raw, i) => {
+    const line = raw.replace(BULLET, '');
+    const next = lines[i + 1];
+    out += line;
+    if (!next) return;
+    const startsItem = BULLET.test(next) || /^[A-Z0-9]/.test(next);
+    const ends = /[.!?;:]$/.test(line);
+    out += startsItem && !ends && !/[,(-]$/.test(line) ? '. ' : ' ';
+  });
+  return out.replace(/:\./g, ':');
 }

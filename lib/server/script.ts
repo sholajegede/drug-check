@@ -2,6 +2,7 @@ import type { PackReading, Verdict } from '@/lib/types';
 import { sentences, speakable } from './speakable';
 
 const MAX_PRINTED = 600;
+const MAX_USES = 300;
 
 /**
  * Writes what the app says aloud, in plain English, from the verdict and the printed text only.
@@ -47,7 +48,7 @@ export function writeScript(reading: PackReading, verdict: Verdict): string {
     lines.push(`The Greenbook shows this registration as ${record.status.toLowerCase()}.`);
   }
   if (verdict.packExpired) lines.push('The expiry date on this pack has passed. Do not use it.');
-  if (reading.uses) lines.push(`The pack says it is for: ${trim(reading.uses)}`);
+  if (reading.uses) lines.push(`The pack says it is for: ${trim(reading.uses, MAX_USES)}`);
   if (reading.directions) lines.push(`The pack says: ${trim(reading.directions)}`);
   if (reading.warnings) lines.push(`Warning on the pack: ${trim(reading.warnings)}`);
   if (reading.scratchPanel) {
@@ -76,10 +77,10 @@ function packContents(reading: PackReading): string {
   return reading.productName ? speakable(reading.productName, 'name') : 'something else';
 }
 
-function trim(text: string): string {
+function trim(text: string, max = MAX_PRINTED): string {
   const flat = speakable(sentences(text), 'sentence');
-  if (flat.length <= MAX_PRINTED) return /[.!?]$/.test(flat) ? flat : `${flat}.`;
-  const cut = flat.slice(0, MAX_PRINTED);
+  if (flat.length <= max) return /[.!?]$/.test(flat) ? flat : `${flat}.`;
+  const cut = flat.slice(0, max);
   const end = cut.lastIndexOf('. ');
-  return end > 200 ? cut.slice(0, end + 1) : `${cut.trimEnd()}…`;
+  return end > max / 3 ? cut.slice(0, end + 1) : `${cut.trimEnd()}…`;
 }

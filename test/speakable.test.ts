@@ -23,10 +23,16 @@ describe('speakable', () => {
 });
 
 describe('sentences', () => {
-  it('ends each printed line as a sentence', () => {
+  it('ends a printed line as a sentence when the next line starts a new one', () => {
     expect(sentences('DO NOT USE IN PREGNANCY\nKEEP OUT OF REACH OF CHILDREN')).toBe(
-      'DO NOT USE IN PREGNANCY. KEEP OUT OF REACH OF CHILDREN.',
+      'DO NOT USE IN PREGNANCY. KEEP OUT OF REACH OF CHILDREN',
     );
-    expect(sentences('Adults: 2 tablets.\n\nChildren: ask a doctor')).toBe('Adults: 2 tablets. Children: ask a doctor.');
+    expect(sentences('Adults: 2 tablets.\n\nChildren: ask a doctor')).toBe('Adults: 2 tablets. Children: ask a doctor');
+  });
+
+  it('joins a sentence that wraps onto the next line', () => {
+    expect(sentences('For the dietary treatment in conditions of risk of dehydration\nand (or) abnormal flora, in particular:\n- During diarrhoea\n- During vomiting')).toBe(
+      'For the dietary treatment in conditions of risk of dehydration and (or) abnormal flora, in particular: During diarrhoea. During vomiting',
+    );
   });
 });
