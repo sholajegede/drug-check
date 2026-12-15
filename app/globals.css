@@ -162,6 +162,10 @@ button:disabled {
   display: block;
 }
 
+.viewfinder video.mirrored {
+  transform: scaleX(-1);
+}
+
 .viewfinder-note {
   position: absolute;
   inset: 0;

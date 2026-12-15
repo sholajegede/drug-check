@@ -8,6 +8,16 @@ const noop = () => () => {};
 /** Browsers hide the camera API on plain http, except on localhost. */
 const hasNoCamera = () => !navigator.mediaDevices;
 
+/**
+ * A camera facing the user (a laptop webcam) is shown mirrored, the way people expect to see
+ * themselves. Only the preview flips: the photo sent for reading is never mirrored.
+ */
+function facesUser(track: MediaStreamTrack | undefined): boolean {
+  const facing = track?.getSettings().facingMode;
+  if (facing) return facing === 'user';
+  return !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+}
+
 interface Props {
   onCapture: (source: HTMLVideoElement | Blob, crop?: Crop) => void;
   error?: string;
@@ -22,6 +32,7 @@ export function Camera({ onCapture, error }: Props) {
   const [lens, setLens] = useState<Lens | null>(null);
   const [zoom, setZoom] = useState<number | null>(null);
   const [torch, setTorch] = useState(false);
+  const [mirrored, setMirrored] = useState(false);
   const [ring, setRing] = useState<{ x: number; y: number; id: number } | null>(null);
   const unsupported = useSyncExternalStore(noop, hasNoCamera, () => false);
   const blocked = denied || unsupported;
@@ -46,6 +57,7 @@ export function Camera({ onCapture, error }: Props) {
         const opened = track ? await openLens(track) : null;
         if (cancelled) return;
         setLens(opened);
+        setMirrored(facesUser(track));
         setZoom(opened?.zoom?.min ?? null);
         setLive(true);
       })
@@ -59,9 +71,10 @@ export function Camera({ onCapture, error }: Props) {
   function focus(event: React.PointerEvent<HTMLDivElement>) {
     if (!live || !view.current || !video.current) return;
     const box = view.current.getBoundingClientRect();
-    const x = event.clientX - box.left;
+    const shown = event.clientX - box.left;
+    const x = mirrored ? box.width - shown : shown;
     const y = event.clientY - box.top;
-    setRing({ x, y, id: Date.now() });
+    setRing({ x: shown, y, id: Date.now() });
     if (!lens?.canFocus) return;
     const { videoWidth: vw, videoHeight: vh } = video.current;
     const scale = Math.max(box.width / vw, box.height / vh);
@@ -85,7 +98,7 @@ export function Camera({ onCapture, error }: Props) {
         <p>Snap the pack and hear the answer in your language.</p>
       </div>
       <div className="viewfinder" ref={view} onPointerDown={focus}>
-        <video ref={video} playsInline muted aria-label="Camera preview" />
+        <video ref={video} playsInline muted aria-label="Camera preview" className={mirrored ? 'mirrored' : undefined} />
         {!live && (
           <p className="viewfinder-note">
             {blocked ? 'The camera is off. Choose a photo of the pack instead.' : 'Starting the camera…'}
@@ -114,7 +127,7 @@ export function Camera({ onCapture, error }: Props) {
           </button>
         )}
         <p className="hint">
-          {live ? 'Fit the NAFDAC number in the frame, then tap it to focus' : ''}
+          {live && `Fit the NAFDAC number in the frame${lens?.canFocus ? ', then tap it to focus' : ''}`}
         </p>
       </div>
 
