@@ -1,0 +1,37 @@
+# Drug Check: full description
+
+Drug Check (https://drug-check.sholajegede.com) answers one question for people in Nigeria: is this drug original? It is a free web app that runs in a phone browser. It was built by Shola Jegede (https://sholajegede.com) on Plotweaver (https://plotweaver.app). It is a demo, not medical advice.
+
+## What it does
+
+You take a photo of a drug pack. Drug Check reads the NAFDAC registration number off the pack, looks it up in the NAFDAC Greenbook (https://greenbook.nafdac.gov.ng/), and checks that the medicine registered under that number is the one in your hand. Then it reads the result and the pack's own directions aloud in English, Nigerian Pidgin, Yorùbá, Hausa or Igbo. If you have a question, you tap a button and ask it out loud in any of those languages.
+
+## Why the check is more than a number lookup
+
+A registration number on its own proves very little, because a fake pack can print a real one. What matters is whether the number belongs to this medicine. Drug Check compares what is printed on the pack (name, active ingredient, strength) with what NAFDAC registered under that number. When they disagree, it says so in plain words.
+
+## What each result means
+
+- Registered and matches this pack: the number is in the Greenbook, and the ingredient and strength agree with the pack.
+- This number belongs to a different medicine: the number is in the Greenbook, but under a different ingredient or strength.
+- Not found in the NAFDAC Greenbook: the number is not listed. The Greenbook only lists registered drugs, so the app never calls the drug fake. It shows the number, opens NAFDAC's full register (NAPAMS, https://registration.nafdac.gov.ng/) so you can check it yourself, and gives NAFDAC's complaint lines.
+- The NAFDAC number is not clear: part of the number is blurred, cut off or hidden by glare, so the app asks for a closer photo instead of guessing.
+- No number found, could not read, or could not reach NAFDAC: the app asks you to try again.
+
+It also flags a pack past its expiry date and a registration that is not active. If the pack has a scratch-off authentication panel, it tells you to text the code to the short code printed beside it.
+
+## Answers to spoken questions
+
+Answers come only from the pack text, the Greenbook record and NAFDAC's summary of product characteristics (SmPC) for the product when the record links one. Every answer shows where it came from. When none of them answers the question, the app says so and tells you to ask your pharmacist. Translations are marked as machine translations.
+
+## Languages
+
+English, Nigerian Pidgin, Yorùbá, Hausa and Igbo. Plotweaver translates, speaks and transcribes, including sentences that mix English and a Nigerian language.
+
+## Privacy
+
+The app saves nothing. The photo stays in the browser while the result is on screen, and the server passes it to Claude to read the label without writing it anywhere. A spoken question goes to Plotweaver to be transcribed, and its text goes to Claude to be answered.
+
+## Source code
+
+https://github.com/sholajegede/drug-check

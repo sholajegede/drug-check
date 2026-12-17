@@ -5,11 +5,43 @@ import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/outfit/400.css';
 import '@fontsource/outfit/600.css';
 import './globals.css';
+import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Drug Check: is your drug original?',
-  description:
-    'Take a photo of a drug pack. Drug Check tells you if the NAFDAC number belongs to that drug and reads the pack to you in English, Pidgin, Yorùbá, Hausa or Igbo.',
+  metadataBase: new URL(SITE.url),
+  title: SITE.title,
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.author.name, url: SITE.author.url }],
+  creator: SITE.author.name,
+  category: 'health',
+  keywords: [
+    'NAFDAC number check',
+    'is my drug original',
+    'fake drugs Nigeria',
+    'NAFDAC Greenbook',
+    'verify medicine Nigeria',
+    'drug check in Yoruba',
+    'drug check in Hausa',
+    'drug check in Igbo',
+    'Pidgin',
+  ],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: SITE.name,
+    locale: 'en_NG',
+    title: 'Drug Check: is your drug original?',
+    description: SITE.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    creator: '@wani_shola',
+    title: 'Drug Check: is your drug original?',
+    description: SITE.description,
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
